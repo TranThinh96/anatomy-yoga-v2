@@ -789,7 +789,7 @@ export const ASANAS = [
     benefits: ['Tăng tầm vận động cổ chân, háng, gối', 'Kéo giãn bắp chân, cơ mông; mở háng'],
     cautions: [
       'Đau gối, mổ thay khớp gối: ngồi trên gạch cao, không hạ sâu.',
-      'Mô hình: cổ chân gập mu ~45° để gót chạm sàn – nhiều người không đạt, cần kê gót; khuỷu ép gối không truyền lực (chưa có tiếp xúc tay – chân). Chân phải trượt / xoay trên sàn (~9 cm) thay vì nhấc lên.',
+      'Mô hình: cổ chân gập mu ~30° để gót chạm sàn – nhiều người không đạt, cần kê gót. Khuỷu tì mặt trong gối là lực ép giữa hai đoạn (không tính ma sát); bộ giải lực chọn cách ít tốn sức nhất nên thân tì lên gối qua khuỷu (~115 N mỗi bên, trong đó ~55 N đẩy gối ra ngoài) – tì nhẹ hơn thì lưng và háng làm việc nhiều hơn. Chân phải trượt / xoay trên sàn (~9 cm) thay vì nhấc lên.',
     ],
   },
   {
