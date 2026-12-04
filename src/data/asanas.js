@@ -242,8 +242,12 @@ export const ASANAS = [
       { pose: 'janu_sirsasana_knee_mid', anchor: ['hip_L', ...HANDS], move: 0.7, via: true },
       { pose: 'janu_sirsasana_knee_out', anchor: ['hip_L', ...HANDS], move: 0.7, via: true },
       { pose: 'janu_sirsasana_up', anchor: ['hip_L', ...HANDS], move: 0.9, hold: 0.6 },
-      { pose: 'janu_sirsasana_arms_up', anchor: ['hip_L'], move: 1.2, via: true },
-      { pose: 'janu_sirsasana', anchor: ['hip_L'], move: 2.0, hold: 2.5 },
+      { pose: 'janu_sirsasana_hands_off', anchor: ['pelvis'], move: 0.5, via: true },
+      { pose: 'janu_sirsasana_hands_up', anchor: ['pelvis'], move: 0.8, via: true },
+      { pose: 'janu_sirsasana_arms_forward', anchor: ['pelvis'], move: 1, via: true },
+      { pose: 'janu_sirsasana_arms_up', anchor: ['pelvis'], move: 1, hold: 0.4 },
+      { pose: 'janu_sirsasana_reach', anchor: ['pelvis'], move: 1.4, via: true },
+      { pose: 'janu_sirsasana', anchor: ['hip_L'], move: 1.4, hold: 2.5 },
     ],
     loop: 'pingpong',
     roles: {
@@ -260,7 +264,8 @@ export const ASANAS = [
     cues: [
       'Từ Cây gậy, co gối phải, đặt lòng bàn chân phải áp vào đùi trong chân trái; gối phải đổ ra ngoài.',
       'Gối phải không chạm sàn: kê chăn hoặc gạch dưới gối.',
-      'Xoay nhẹ ngực về phía chân trái, gập từ háng với lưng dài; tay đặt lên ống chân hoặc dùng dây quàng bàn chân.',
+      'Hít vào đưa hai tay ra trước rồi lên cao, kéo dài cột sống.',
+      'Thở ra, xoay nhẹ ngực về phía chân trái, gập từ háng với lưng dài; tay đặt lên ống chân hoặc dùng dây quàng bàn chân.',
       'Ngồi trên chăn gấp nếu lưng tròn.',
     ],
     benefits: ['Kéo giãn gân kheo từng bên', 'Mở háng chân co', 'Tư thế dịu, phù hợp cuối buổi tập'],
@@ -2260,7 +2265,14 @@ export const ASANAS = [
     en: 'Seated Forward Bend',
     category: 'Gập người',
     level: 'Cơ bản',
-    steps: [{ pose: 'dandasana' }, { pose: 'paschimottanasana', anchor: HIPS, move: 2.4, hold: 2.5 }],
+    steps: [
+      { pose: 'dandasana' },
+      { pose: 'dandasana_hands_off', anchor: ['pelvis'], move: 0.5, via: true },
+      { pose: 'dandasana_hands_up', anchor: ['pelvis'], move: 0.6, via: true },
+      { pose: 'dandasana_arms_forward', anchor: ['pelvis'], move: 1, via: true },
+      { pose: 'dandasana_arms_up', anchor: ['pelvis'], move: 1, hold: 0.4 },
+      { pose: 'paschimottanasana', anchor: HIPS, move: 2.4, hold: 2.5 },
+    ],
     loop: 'pingpong',
     variants: [
       {
@@ -2292,6 +2304,7 @@ export const ASANAS = [
       ['thoracic_spine_joint', 'Gập'],
     ],
     cues: [
+      'Hít vào đưa hai tay ra trước rồi lên cao, kéo dài cột sống; thở ra gập người từ khớp háng.',
       'Nghiêng khung chậu về trước, bụng dẫn về phía đùi.',
       'Dùng dây quanh bàn chân nếu không với tới – giữ lưng dài.',
       'Mỗi hơi thở ra thả sâu thêm, không kéo giật.',

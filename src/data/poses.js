@@ -38,6 +38,25 @@ export const POSES = {
     elbow: { flex: 75 },
     wrist: { ext: 90 },
   },
+  // Dandasana with the arms reaching forward at shoulder height, then overhead: passed through on
+  // the way into the seated forward bends (inhale the arms up, exhale fold). Going from the hands
+  // on the mat straight to the arms overhead turns the shoulder more than 180°, and the arms swung
+  // up backwards behind the trunk.
+  dandasana_arms_forward: {
+    hip: { flex: 91 },
+    ankle: { dorsi: 2 },
+    lumbar: { flex: -4 },
+    shoulder: { flex: 85 },
+    wrist: { ext: 20, pron: 45 },
+  },
+  dandasana_arms_up: {
+    hip: { flex: 91 },
+    ankle: { dorsi: 2 },
+    lumbar: { flex: -4 },
+    shoulder: { flex: 170 },
+    scapula: { elev: 8 },
+    wrist: { pron: 90 },
+  },
   supine: {
     root: { pitch: -90 },
     shoulder: { abd: 18, flex: -11, rot: 9 },
@@ -1903,6 +1922,41 @@ export const POSES = {
     shoulder: { flex: -16, abd: 10 },
     wrist: { ext: 80 },
   },
+  // On the way to the arms overhead in Head-to-knee, as in Dandasana (dandasana_hands_off …
+  // dandasana_arms_forward): the hands lift off the mat, the elbows bend, then the arms reach
+  // forward, so they come up in front instead of swinging up backwards behind the trunk.
+  janu_sirsasana_hands_off: {
+    hip_L: { flex: 91 },
+    ankle_L: { dorsi: 2 },
+    hip_R: { flex: 134, abd: -93, rot: 1 },
+    knee_R: { flex: 153 },
+    ankle_R: { dorsi: 0 },
+    lumbar: { flex: -4 },
+    shoulder: { flex: -24, abd: 10 },
+    wrist: { ext: 90 },
+  },
+  janu_sirsasana_hands_up: {
+    hip_L: { flex: 91 },
+    ankle_L: { dorsi: 2 },
+    hip_R: { flex: 134, abd: -93, rot: 1 },
+    knee_R: { flex: 153 },
+    ankle_R: { dorsi: 0 },
+    lumbar: { flex: -4 },
+    shoulder: { flex: -15, abd: 10 },
+    elbow: { flex: 110 },
+    wrist: { ext: 90 },
+  },
+  janu_sirsasana_arms_forward: {
+    hip_L: { flex: 91 },
+    ankle_L: { dorsi: 2 },
+    hip_R: { flex: 134, abd: -93, rot: 1 },
+    knee_R: { flex: 153 },
+    ankle_R: { dorsi: 0 },
+    lumbar: { flex: -4 },
+    shoulder: { flex: 85 },
+    wrist: { ext: 20, pron: 45 },
+  },
+
   // Janu Sirsasana legs, sitting tall with the arms raised overhead (inhale up, exhale fold): the
   // hands leave the mat beside the hips before the fold, so the right arm does not sweep through the
   // bent right thigh.
@@ -1993,6 +2047,22 @@ export const POSES = {
     wrist: { ext: 70 },
   },
 
+  // On the way into Head-to-knee: the trunk half folded, the hands above the left shin, so they come
+  // down onto it instead of sweeping over the left foot.
+  janu_sirsasana_reach: {
+    root: { pitch: 8 },
+    hip_L: { flex: 99 },
+    ankle_L: { dorsi: 1 },
+    hip_R: { flex: 126, abd: -93, rot: -7 },
+    knee_R: { flex: 153 },
+    ankle_R: { dorsi: 0 },
+    lumbar: { flex: 10, rot: 3 },
+    thorax: { flex: 10, rot: 4 },
+    neck: { flex: 5 },
+    shoulder: { flex: 80, abd: 30, rot: -11 },
+    elbow: { flex: 19 },
+    wrist: { ext: 10, pron: 90 }, // halfway, so neither move turns the forearm a full 180°
+  },
   // Head-to-knee (Janu Sirsasana): from janu_sirsasana_up the trunk folds from the hips over the
   // long left leg, chest turned toward it, hands resting on either side of the left shin.
   janu_sirsasana: {
@@ -3007,6 +3077,8 @@ export const POSE_FIT = {
     params: ['root.pitch&hip.flex', 'shoulder.flex', 'shoulder.abd', 'elbow.flex'],
   },
   dandasana: { support: ['pelvis', 'ankle_L', 'ankle_R', 'wrist_L', 'wrist_R'], params: ['hip.flex', 'shoulder.flex', 'ankle.dorsi'] },
+  dandasana_arms_forward: { support: ['pelvis', 'ankle_L', 'ankle_R'], params: ['ankle.dorsi'] },
+  dandasana_arms_up: { support: ['pelvis', 'ankle_L', 'ankle_R'], params: ['ankle.dorsi'] },
   prone: { support: ['pelvis', 'thorax', 'hip_L|knee_L', 'hip_R|knee_R', 'ankle_L', 'ankle_R'], params: ['root.pitch', 'hip.flex', 'ankle.dorsi', 'lumbar.flex', 'thorax.flex'] },
 
   parsva_balasana: {
@@ -4186,6 +4258,14 @@ export const POSE_FIT = {
     at: [['wrist_L', 'pelvis', [0.2, 0.6, 0.1]]], // the left hand high above the left hip
     params: ['shoulder_L.flex', 'shoulder_L.abd', 'shoulder_L.rot', 'elbow_L.flex'],
   },
+  janu_sirsasana_reach: {
+    support: ['pelvis', 'ankle_L', 'hip_R|knee_R'],
+    at: [['wrist_L', 'knee_L', [0.13, -0.17, 0.26]], ['wrist_R', 'knee_L', [0, -0.19, 0.24]]], // ~20 cm above where the hands rest
+    params: ['shoulder.flex', 'shoulder.rot', 'elbow.flex'],
+  },
+  janu_sirsasana_hands_off: { support: ['pelvis', 'ankle_L', 'hip_R|knee_R'], params: ['ankle_L.dorsi'] },
+  janu_sirsasana_hands_up: { support: ['pelvis', 'ankle_L', 'hip_R|knee_R'], params: ['ankle_L.dorsi'] },
+  janu_sirsasana_arms_forward: { support: ['pelvis', 'ankle_L', 'hip_R|knee_R'], params: ['ankle_L.dorsi'] },
   janu_sirsasana_arms_up: { support: ['pelvis', 'ankle_L', 'hip_R|knee_R'], params: ['ankle_L.dorsi'] },
   hip_hang_right: {
     support: ['ankle_L', 'ankle_R'],
