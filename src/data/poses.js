@@ -409,7 +409,8 @@ export const POSES = {
     lumbar: { rot: -12 },
     thorax: { rot: -20 },
     neck: { rot: 44 },
-    shoulder: { abd: 90, rot: -90 },
+    shoulder: { flex: -4, abd: 85 },
+    wrist: { pron: 90 },
   },
   // Standing side bend: Urdhva Hastasana bending to the left, arms overhead, feet together.
   parsva_tadasana: {
@@ -468,9 +469,10 @@ export const POSES = {
     lumbar: { flex: -14, rot: 23 },
     thorax: { flex: -5, rot: 42 },
     neck: { rot: 25 },
+    shoulder_L: { flex: -4, abd: 103 },
     shoulder_R: { flex: 31, abd: 58 },
+    wrist_L: { pron: 90 },
     wrist_R: { ext: 48, pron: 180 },
-    shoulder_L: { flex: -11, abd: 97, rot: -90 },
   },
   prasarita_stance: {
     ...ARMS_DOWN,
@@ -644,8 +646,10 @@ export const POSES = {
     lumbar: { side: -18, rot: -12 },
     thorax: { side: -12, rot: -17, flex: -6 },
     neck: { rot: 20, flex: -10 },
-    shoulder_L: { abd: 167, rot: -90, flex: -7 },
-    shoulder_R: { abd: 39, rot: -60, flex: 4 },
+    shoulder_L: { flex: -4, abd: 169 },
+    shoulder_R: { abd: 32 },
+    wrist_L: { pron: 90 },
+    wrist_R: { pron: 60 },
   },
   // On the way into Extended side angle: Warrior II with the lower (left) elbow already bent, so the
   // forearm is folded before the trunk tips over the thigh.
@@ -659,8 +663,9 @@ export const POSES = {
     lumbar: { rot: -12 },
     thorax: { rot: -20 },
     neck: { rot: 44 },
-    shoulder: { abd: 90, rot: -90 },
-    shoulder_L: { abd: 90, flex: -29, rot: -92 },
+    shoulder_L: { flex: -29, abd: 90, rot: -92 },
+    shoulder_R: { flex: -4, abd: 85 },
+    wrist_R: { pron: 90 },
     elbow_L: { flex: 120 },
   },
   // Extended side angle, forearm on the front thigh: Warrior II legs, the trunk tipped over the
@@ -675,10 +680,10 @@ export const POSES = {
     lumbar: { side: 8, rot: -12 },
     thorax: { side: 22, rot: -29 },
     neck: { rot: -30 },
-    shoulder_L: { abd: 15, flex: -29, rot: -92 },
+    shoulder_L: { flex: -29, abd: 15, rot: -92 },
+    shoulder_R: { flex: -4, abd: 169 },
+    wrist: { pron: 90 },
     elbow_L: { flex: 87 },
-    wrist_L: { pron: 90 },
-    shoulder_R: { abd: 167, rot: -90, flex: -7 },
     scapula_R: { elev: 10 },
   },
   // Extended side angle with the lower hand on a block (on its end) inside the front foot: the
@@ -693,9 +698,10 @@ export const POSES = {
     lumbar: { side: 4, rot: -12 },
     thorax: { side: 32, rot: -39 },
     neck: { rot: -30 },
-    shoulder_L: { abd: 76, flex: 13, rot: -90 },
-    wrist_L: { ext: 49 },
-    shoulder_R: { abd: 171, rot: -90, flex: 3 },
+    shoulder_L: { flex: -4, abd: 58 },
+    shoulder_R: { flex: -4, abd: 163 },
+    wrist_L: { ext: 49, pron: 92 },
+    wrist_R: { pron: 90 },
     scapula_R: { elev: 10 },
   },
   // Half moon (Ardha Chandrasana) on the left leg: standing leg straight, the trunk and the right
@@ -709,10 +715,11 @@ export const POSES = {
     hip_R: { abd: 14 },
     ankle_L: { dorsi: 9 },
     ankle_R: { dorsi: 0 },
-    shoulder_L: { abd: 80, rot: -90 },
-    shoulder_R: { abd: 101, rot: -90 },
+    shoulder_L: { flex: -4, abd: 75 },
+    shoulder_R: { flex: -4, abd: 96 },
+    wrist_L: { ext: 50, pron: 93 },
+    wrist_R: { pron: 90 },
     neck: { rot: 0 },
-    wrist_L: { ext: 45 },
   },
   // On the way into Triangle: the stance already wide (feet where they are in Trikonasana), trunk
   // upright, arms out to the sides – then the trunk tips over the front leg and the lower hand comes
@@ -723,7 +730,8 @@ export const POSES = {
     ankle_L: { dorsi: -32 },
     ankle_R: { dorsi: 6 },
     neck: { rot: -20 },
-    shoulder: { abd: 90, rot: -90 },
+    shoulder: { flex: -4, abd: 85 },
+    wrist: { pron: 90 },
   },
   trikonasana: {
     root: { roll: 42 },
@@ -734,7 +742,8 @@ export const POSES = {
     lumbar: { side: 12 },
     thorax: { side: 31, rot: -10 },
     neck: { rot: -35 },
-    shoulder: { abd: 90, rot: -90 },
+    shoulder: { flex: -4, abd: 85 },
+    wrist: { pron: 90 },
   },
 
   // Trikonasana with the lower hand on a block (standing on its end) in front of and inside the front
@@ -748,9 +757,10 @@ export const POSES = {
     lumbar: { side: 11 },
     thorax: { side: 30, rot: -10 },
     neck: { rot: -35 },
-    shoulder: { abd: 90, rot: -90 },
-    shoulder_L: { flex: -12 },
-    wrist_L: { ext: 74 },
+    shoulder_L: { flex: -4, abd: 97 },
+    shoulder_R: { flex: -4, abd: 85 },
+    wrist_L: { ext: 74, pron: 91 },
+    wrist_R: { pron: 90 },
   },
   // trikonasana_block with the trunk a little higher (less side bend): the hand just above the block,
   // so the last part of the move lowers it straight down onto the block.
@@ -763,9 +773,10 @@ export const POSES = {
     lumbar: { side: 4 },
     thorax: { side: 24, rot: -10 },
     neck: { rot: -35 },
-    shoulder: { abd: 90, rot: -90 },
-    shoulder_L: { flex: -12 },
-    wrist_L: { ext: 74 },
+    shoulder_L: { flex: -4, abd: 97 },
+    shoulder_R: { flex: -4, abd: 85 },
+    wrist_L: { ext: 74, pron: 91 },
+    wrist_R: { pron: 90 },
   },
   // The lower hand lifted off the shin (elbow bent, arm turned out) to above and in front of the
   // block: passed through between Trikonasana and trikonasana_block, so the hand comes down onto the
@@ -779,10 +790,11 @@ export const POSES = {
     lumbar: { side: 12 },
     thorax: { side: 31, rot: -10 },
     neck: { rot: -35 },
-    shoulder: { abd: 90, rot: -90 },
-    shoulder_L: { rot: 20 },
-    elbow_L: { flex: 60 },
+    shoulder_L: { abd: 90, rot: 20 },
+    shoulder_R: { flex: -4, abd: 85 },
     wrist_L: { ext: 40 },
+    wrist_R: { pron: 90 },
+    elbow_L: { flex: 60 },
   },
 
   // ---------------- Kneeling / hands & knees ----------------
@@ -1284,7 +1296,8 @@ export const POSES = {
     hip_L: { flex: 53, abd: 46, rot: -5 },
     knee_L: { flex: 94 },
     ankle_L: { dorsi: 40 },
-    shoulder: { abd: 45, rot: -90 },
+    shoulder: { flex: -4, abd: 40 },
+    wrist: { pron: 90 },
   },
   // Kneeling with the left leg stretched out to the side, trunk upright, arms out: the step before the side bend.
   parighasana_prep: {
@@ -1293,7 +1306,8 @@ export const POSES = {
     ankle_R: { dorsi: -60 },
     hip_L: { abd: 57, rot: -6, flex: 35 },
     ankle_L: { dorsi: -36 },
-    shoulder: { abd: 90, rot: -90 },
+    shoulder: { flex: -4, abd: 85 },
+    wrist: { pron: 90 },
     root: { roll: 1, pitch: -1 },
   },
   // Puppy (Anahatasana): hips over the knees, arms stretched forward on the mat, chest sinking toward
@@ -1672,21 +1686,24 @@ export const POSES = {
     hip: { flex: 47 },
     knee: { flex: 103 },
     ankle: { dorsi: 9 },
-    shoulder: { abd: 80, rot: -53, flex: -16 },
+    shoulder: { flex: -11, abd: 89 },
+    wrist: { pron: 53 },
   },
   jathara_knees_up: {
     root: { pitch: -90 },
     hip: { flex: 90 },
     knee: { flex: 90 },
     ankle: { dorsi: -10 },
-    shoulder: { abd: 80, rot: -53, flex: -16 },
+    shoulder: { flex: -11, abd: 89 },
+    wrist: { pron: 53 },
   },
   jathara_legs_up: {
     root: { pitch: -90 },
     hip: { flex: 88 },
     knee: { flex: 0 },
     ankle: { dorsi: 0 },
-    shoulder: { abd: 80, rot: -53, flex: -16 },
+    shoulder: { flex: -11, abd: 89 },
+    wrist: { pron: 53 },
   },
   jathara_parivartanasana: {
     root: { pitch: -45, yaw: -90, roll: -90 }, // = lying on the back, pelvis turned 45° to the right
@@ -1696,7 +1713,8 @@ export const POSES = {
     lumbar: { rot: 10 },
     thorax: { rot: 35 },
     neck: { rot: 25 },
-    shoulder: { abd: 80, rot: -53, flex: -16 },
+    shoulder: { flex: -11, abd: 89 },
+    wrist: { pron: 53 },
   },
   // knees-bent form: the same turn with the knees bent 90°
   jathara_parivartanasana_knees: {
@@ -1707,7 +1725,8 @@ export const POSES = {
     lumbar: { rot: 10 },
     thorax: { rot: 35 },
     neck: { rot: 25 },
-    shoulder: { abd: 80, rot: -53, flex: -16 },
+    shoulder: { flex: -11, abd: 89 },
+    wrist: { pron: 53 },
   },
   // Lying on the back, left knee drawn toward the chest, the strap around the ball of the left foot
   // held in both hands, right leg long: the step before the leg straightens up.
@@ -1765,7 +1784,8 @@ export const POSES = {
     hip: { flex: 51, abd: 0 },
     knee: { flex: 117 },
     ankle: { dorsi: -21 },
-    shoulder: { abd: 14, rot: -80, flex: -35 },
+    shoulder: { flex: -9, abd: 44 },
+    wrist: { pron: 81 },
   },
   // Reclined bound angle: soles together close to the pelvis, knees falling open, feet on their
   // outer edges, arms resting beside the body.
@@ -1774,7 +1794,8 @@ export const POSES = {
     hip: { flex: 50, abd: 8, rot: 62 },
     knee: { flex: 121 },
     ankle: { dorsi: -25 },
-    shoulder: { abd: 18, rot: -80, flex: -35 },
+    shoulder: { flex: -9, abd: 48 },
+    wrist: { pron: 81 },
   },
   // Supta Baddha Konasana with a block (on its long edge) under each outer thigh: the hips rest
   // open without being held, the restorative form.
@@ -1783,7 +1804,8 @@ export const POSES = {
     hip: { flex: 50, abd: 8, rot: 61 },
     knee: { flex: 120 },
     ankle: { dorsi: -25 },
-    shoulder: { abd: 45, rot: -80, flex: -35 },
+    shoulder: { flex: -9, abd: 75 },
+    wrist: { pron: 81 },
   },
   // Legs up the wall, knees bent and soles flat on the wall: the start (and the way out).
   // Legs on a chair (restorative): lying on the back, hips and knees bent 90°, the lower legs resting
@@ -2434,10 +2456,10 @@ export const POSES = {
     root: { pitch: 5 },
     lumbar: { flex: -5 },
     shoulder_L: { flex: -4, abd: 10 },
-    elbow_L: { flex: -2 },
+    shoulder_R: { flex: -1, abd: 97 },
     wrist_L: { ext: 83 },
-    shoulder_R: { flex: 0, abd: 100, rot: -45 },
-    wrist_R: { pron: 90 },
+    wrist_R: { pron: 135 },
+    elbow_L: { flex: -2 },
   },
   // Seated side bend (Parsva Sukhasana) to the left: left hand on the mat beside the hip, right arm
   // up and over, the trunk bending to the left, both sit bones down.
@@ -2453,9 +2475,10 @@ export const POSES = {
     thorax: { side: 13 },
     neck: { side: 5 },
     shoulder_L: { flex: -25, abd: 12 },
-    elbow_L: { flex: 10 },
+    shoulder_R: { flex: -4, abd: 185 },
     wrist_L: { ext: 93 },
-    shoulder_R: { flex: -6, abd: 184, rot: -90 },
+    wrist_R: { pron: 90 },
+    elbow_L: { flex: 10 },
   },
   // Half lotus (Ardha Padmasana): the left foot resting on top of the right thigh near the hip crease,
   // sole turned up, the right leg folded under with its foot below the left knee (no foot–thigh force
