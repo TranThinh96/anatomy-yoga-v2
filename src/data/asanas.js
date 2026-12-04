@@ -3463,7 +3463,11 @@ export const ASANAS = [
     en: 'Easy Seated Twist',
     category: 'Ngồi & nằm',
     level: 'Cơ bản',
-    steps: [{ pose: 'sukhasana' }, { pose: 'parivrtta_sukhasana', anchor: ['pelvis'], move: 2.4, hold: 2.5 }],
+    steps: [
+      { pose: 'sukhasana' },
+      { pose: 'parsva_sukhasana_lift', anchor: ['pelvis'], move: 1, via: true },
+      { pose: 'parivrtta_sukhasana', anchor: ['pelvis'], move: 1.8, hold: 2.5 },
+    ],
     loop: 'pingpong',
     roles: {
       contract: ['external_oblique_R', 'erector_spinae', 'rhomboids'],
