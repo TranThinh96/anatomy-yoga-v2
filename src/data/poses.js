@@ -565,15 +565,18 @@ export const POSES = {
     elbow: { flex: 85 },
     wrist: { ext: 98.1, pron: 180 },
   },
+  // Garland (Malasana): deep squat, feet turned out, heels down, the trunk leaning forward from the
+  // hips between the knees with a long spine, palms together at the chest and the elbows against the
+  // inner knees (POSE_PROPS touch).
   malasana: {
-    root: { pitch: 42 },
-    hip: { flex: 145, abd: -42, rot: 30 },
+    root: { pitch: 39 },
+    hip: { flex: 164, abd: -42, rot: 30 },
     knee: { flex: 134 },
-    ankle: { dorsi: 44 },
-    lumbar: { flex: -27 },
+    ankle: { dorsi: 30 },
+    lumbar: { flex: -5 },
     thorax: { flex: -5 },
-    shoulder: { flex: 23, abd: 21, rot: -39 },
-    elbow: { flex: 103 },
+    shoulder: { flex: 28, abd: 37, rot: -41 },
+    elbow: { flex: 105 },
     wrist: { ext: 70 },
   },
   // On the way into Garland: standing, the left foot stepped out and turned out to where it rests in
@@ -2965,6 +2968,8 @@ export const POSE_PROPS = {
   parivrtta_sukhasana: [{ type: 'grip', a: 'wrist_R', b: 'hip_L' }],
   // left hand holding the inner left shin
   parivrtta_janu_sirsasana: [{ type: 'grip', a: 'wrist_L', b: 'knee_L' }],
+  // elbows against the inner knees
+  malasana: [{ type: 'touch', a: 'shoulder_L', b: 'hip_L', at: 1 }, { type: 'touch', a: 'shoulder_R', b: 'hip_R', at: 1 }],
 };
 
 // Floor-contact constraints used by tools/fit-poses.mjs: `support` lists the
@@ -3698,8 +3703,13 @@ export const POSE_FIT = {
     support: ['ankle_L', 'ankle_R'],
     flat: ['ankle_L', 'ankle_R'],
     balance: true,
-    at: [['wrist_L', 'thorax', [0.03, 0.12, 0.2]], ['wrist_R', 'thorax', [-0.03, 0.12, 0.2]]], // palms together at the chest
-    params: ['ankle.dorsi', 'root.pitch&-lumbar.flex', 'shoulder.flex', 'shoulder.abd', 'shoulder.rot', 'elbow.flex'],
+    at: [
+      ['wrist_L', 'thorax', [0.03, 0.12, 0.2]], // palms together at the chest
+      ['wrist_R', 'thorax', [-0.03, 0.12, 0.2]],
+      ['elbow_L', 'hip_L', [-0.05, -0.31, 0.06]], // elbows against the inner knees
+      ['elbow_R', 'hip_R', [0.05, -0.31, 0.06]],
+    ],
+    params: ['ankle.dorsi', 'root.pitch&-lumbar.flex', 'root.pitch&hip.flex', 'shoulder.flex', 'shoulder.abd', 'shoulder.rot', 'elbow.flex'],
   },
   malasana_step_L: {
     support: ['ankle_L', 'ankle_R'],
