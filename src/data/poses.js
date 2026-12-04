@@ -500,6 +500,26 @@ export const POSES = {
     elbow: { flex: 65 },
     wrist: { ext: 109, pron: 180 },
   },
+  // Eight-angle (Astavakrasana), legs to the model's left (static): hands on the floor, elbows bent
+  // over the wrists, the left thigh resting on the back of the left upper arm, the right leg under
+  // the arm, ankles crossed, legs extended to the left. The pelvis turns ~49° about the spine axis
+  // (root) and the spine turns it back (lumbar + thorax rot) so the chest faces the floor. Found by a
+  // search over 19 angles (hands flat, thigh on the arm, ankles together, COM over the palms, legs
+  // ≥ 40° from the trunk line, feet near shoulder height); the margin is ~0.6 cm, like Crow.
+  astavakrasana: {
+    root: { pitch: 33.7, yaw: 64.4, roll: -49.2 },
+    lumbar: { flex: 20.7, rot: -10 },
+    thorax: { flex: 38.6, rot: -33.3 },
+    neck: { flex: -24.2 },
+    hip_L: { flex: 140, rot: 3.6, abd: -30.3 },
+    hip_R: { flex: 130.2, rot: -40.2, abd: -4.6 },
+    knee: { flex: 10.3 },
+    ankle: { dorsi: -20 },
+    shoulder_L: { flex: 29.3, abd: 40 },
+    shoulder_R: { flex: 28.9, abd: -20.3 },
+    elbow: { flex: 85 },
+    wrist: { ext: 98.1, pron: 180 },
+  },
   malasana: {
     root: { pitch: 42 },
     hip: { flex: 145, abd: -42, rot: 30 },
@@ -2407,7 +2427,7 @@ export const POSES = {
     lumbar: { flex: -5, rot: 8 },
     thorax: { rot: 35 },
     neck: { rot: 25 },
-    shoulder_R: { flex: 31, abd: -14, rot: 9 },
+    shoulder_R: { flex: 24, abd: -13, rot: 9 },
     elbow_R: { flex: 20 },
     wrist_R: { pron: 90 },
     shoulder_L: { flex: -17, abd: 8 },
@@ -2710,6 +2730,7 @@ export const POSE_PROPS = {
   // the backs of the knees resting on the upper arms (tortoise)
   kurmasana_bent: [{ type: 'touch', a: 'hip_L', b: 'shoulder_L', at: 0.9 }, { type: 'touch', a: 'hip_R', b: 'shoulder_R', at: 0.9 }],
   bakasana: [{ type: 'touch', a: 'hip_L', b: 'shoulder_L' }, { type: 'touch', a: 'hip_R', b: 'shoulder_R' }],
+  astavakrasana: [{ type: 'touch', a: 'hip_L', b: 'shoulder_L' }],
   // a block on its long edge under the front-leg sit bone, along the leg
   hanumanasana: [{ type: 'block', stand: 'side', at: [0.04, 0.02], yaw: 90 }],
   // the wall in front of the chest, the toes resting on it
@@ -2717,6 +2738,47 @@ export const POSE_PROPS = {
   pincha_mayurasana_wall: [{ type: 'wall', at: [0, -0.14], normal: [0, 1] }],
   viparita_karani_bent: [{ type: 'wall', at: [0, 0.15], normal: [0, -1] }],
   viparita_karani: [{ type: 'wall', at: [0, 0.15], normal: [0, -1] }],
+  // hands laced behind the right thigh
+  supta_kapotasana: [{ type: 'grip', a: 'wrist_L', b: 'hip_R' }, { type: 'grip', a: 'wrist_R', b: 'hip_R' }],
+  // hands holding the feet
+  baddha_konasana: [{ type: 'grip', a: 'wrist_L', b: 'ankle_L' }, { type: 'grip', a: 'wrist_R', b: 'ankle_R' }],
+  // hands resting on the knees, each shin resting on the opposite foot
+  sukhasana: [
+    { type: 'touch', a: 'wrist_L', b: 'hip_L' },
+    { type: 'touch', a: 'wrist_R', b: 'hip_R' },
+    { type: 'touch', a: 'knee_L', b: 'ankle_R' },
+    { type: 'touch', a: 'knee_R', b: 'ankle_L' },
+  ],
+  // hands resting on the knees
+  siddhasana: [{ type: 'touch', a: 'wrist_L', b: 'hip_L' }, { type: 'touch', a: 'wrist_R', b: 'hip_R' }],
+  // feet resting on the thighs, hands on the knees
+  padmasana: [
+    { type: 'touch', a: 'ankle_L', b: 'hip_R' },
+    { type: 'touch', a: 'ankle_R', b: 'hip_L' },
+    { type: 'touch', a: 'wrist_L', b: 'hip_L' },
+    { type: 'touch', a: 'wrist_R', b: 'hip_R' },
+  ],
+  // left foot on the right thigh, left shin on the right foot, hands on the knees
+  ardha_padmasana: [
+    { type: 'touch', a: 'ankle_L', b: 'hip_R' },
+    { type: 'touch', a: 'knee_L', b: 'ankle_R' },
+    { type: 'touch', a: 'wrist_L', b: 'hip_L' },
+    { type: 'touch', a: 'wrist_R', b: 'hip_R' },
+  ],
+  // left ankle on the right knee, left shin on the right ankle, left hand on the left knee
+  agnistambhasana: [
+    { type: 'touch', a: 'ankle_L', b: 'knee_R' },
+    { type: 'touch', a: 'knee_L', b: 'ankle_R' },
+    { type: 'touch', a: 'wrist_L', b: 'hip_L' },
+  ],
+  // right thigh resting on the left
+  gomukhasana: [{ type: 'touch', a: 'hip_R', b: 'hip_L' }],
+  // left thigh resting on the right, left foot hooked behind the right calf
+  garudasana: [{ type: 'touch', a: 'hip_L', b: 'hip_R' }, { type: 'touch', a: 'ankle_L', b: 'knee_R' }],
+  // right hand holding the outside of the left knee
+  parivrtta_sukhasana: [{ type: 'grip', a: 'wrist_R', b: 'hip_L' }],
+  // left hand holding the inner left shin
+  parivrtta_janu_sirsasana: [{ type: 'grip', a: 'wrist_L', b: 'knee_L' }],
 };
 
 // Floor-contact constraints used by tools/fit-poses.mjs: `support` lists the
@@ -3413,6 +3475,13 @@ export const POSE_FIT = {
     rel: [['wrist_R', 'wrist_L', [0.3, 0]]],
     params: ['shoulder.flex', 'elbow.flex', 'wrist.ext'],
   },
+  astavakrasana: {
+    support: ['wrist_L', 'wrist_R'],
+    flat: ['wrist_L', 'wrist_R'],
+    balance: true,
+    lift: ['ankle_L', 'ankle_R', 'knee_L', 'knee_R', 'hip_L', 'hip_R', 'pelvis'],
+    params: ['shoulder.flex', 'elbow.flex', 'wrist.ext'],
+  },
   malasana: {
     support: ['ankle_L', 'ankle_R'],
     flat: ['ankle_L', 'ankle_R'],
@@ -3828,7 +3897,7 @@ export const POSE_FIT = {
   parivrtta_sukhasana: {
     support: ['pelvis', 'hip_L', 'hip_R', 'wrist_L'],
     flat: ['wrist_L'],
-    at: [['wrist_R', 'knee_L', [0.0, 0.06, 0.08]]], // right hand on the left knee (no force)
+    at: [['wrist_R', 'knee_L', [0.03, 0.0, 0.02]]], // right hand holding the outside of the left knee
     rel: [['pelvis', 'wrist_L', [0.1, -0.25]]], // left hand behind the hips
     params: ['shoulder_R.flex', 'shoulder_R.abd', 'shoulder_R.rot', 'shoulder_L.flex', 'shoulder_L.abd', 'wrist_L.ext', 'ankle.dorsi'],
   },
