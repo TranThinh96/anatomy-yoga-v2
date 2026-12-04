@@ -225,7 +225,7 @@ export const ASANAS = [
       'Đau vai: tay trên đặt sau đầu thay vì vươn qua tai.',
       'Gân kheo ngắn: chùng gối chân duỗi, ngồi trên chăn gấp.',
       'Thoát vị đĩa đệm: nghiêng và xoay nhẹ.',
-      'Mô hình chưa có lực tiếp xúc giữa tay và ống chân hay bàn chân và đùi: chỉ đặt sát, không truyền lực.',
+      'Mô hình: tay trái nắm ống chân trái truyền lực (đỡ một phần thân đang nghiêng – thắt lưng nhẹ hơn ~30 %); lòng bàn chân phải áp đùi trái chưa truyền lực.',
     ],
   },
   {
@@ -265,6 +265,39 @@ export const ASANAS = [
     ],
     benefits: ['Kéo giãn gân kheo từng bên', 'Mở háng chân co', 'Tư thế dịu, phù hợp cuối buổi tập'],
     cautions: ['Đau gối chân co: kê đỡ gối, đặt bàn chân thấp hơn trên đùi.', 'Đau thắt lưng: gập ít, ngồi cao.'],
+  },
+  {
+    id: 'kurmasana',
+    sanskrit: 'Kurmasana',
+    vi: 'Tư thế Con rùa (gối gập)',
+    en: 'Tortoise Pose (knees bent)',
+    category: 'Gập người',
+    level: 'Trung bình',
+    steps: [{ pose: 'kurmasana_bent', hold: 4 }],
+    loop: 'static',
+    roles: {
+      contract: [],
+      stretch: ['erector_spinae', 'gluteus_maximus', 'adductors'],
+      stabilize: ['rectus_abdominis'],
+    },
+    joints: [
+      ['hip', 'Háng gập sâu + dạng'],
+      ['lumbar_spine_joint', 'Lưng cong tròn – gập cả cột sống'],
+      ['glenohumeral', 'Vai dạng, cánh tay luồn dưới gối duỗi sang hai bên'],
+      ['knee', 'Gối gập, tì lên mặt sau cánh tay trên'],
+    ],
+    cues: [
+      'Ngồi, hai bàn chân rộng hơn thảm một chút, gối gập, gót chân trên sàn.',
+      'Cúi người về trước giữa hai đùi, luồn từng tay dưới gối, duỗi sang hai bên, lòng bàn tay úp.',
+      'Thả lỏng lưng, để gối tựa lên cánh tay; thở chậm, mỗi hơi thở ra cúi thêm một chút.',
+      'Dần duỗi gối ra khi gân kheo cho phép (bản đầy đủ: chân duỗi thẳng, ngực và vai sát sàn).',
+    ],
+    benefits: ['Kéo giãn lưng, mông, háng trong', 'Tư thế hướng vào trong, làm dịu'],
+    cautions: [
+      'Thoát vị đĩa đệm, đau thắt lưng: tránh hoặc giảm độ cúi.',
+      'Không ép gối xuống cánh tay bằng lực; ra khỏi tư thế chậm, rút tay từng bên.',
+      'Mô hình: dạng tĩnh, bản gối gập – bản chân duỗi cần háng gập ~170°, vượt giới hạn của mô hình. Gối tì lên cánh tay trên là lực ép thân – thân (không tính ma sát).',
+    ],
   },
   {
     id: 'upavistha_konasana',
@@ -527,7 +560,7 @@ export const ASANAS = [
       'Đau gối: không móc bàn chân sau bắp chân – để mũi chân chạm sàn.',
       'Đau vai: hai tay ôm vai đối diện thay vì quấn.',
       'Mất thăng bằng: tựa lưng vào tường.',
-      'Mô hình: dạng tĩnh; chân quấn chân và tay quấn tay chỉ đặt sát, không truyền lực. Xương bả vai đưa ra trước 15° (cơ trám dài thêm ~23 %); mô hình chưa có động tác xoay lên / xoay xuống của xương bả vai.',
+      'Mô hình: dạng tĩnh; đùi trái tì lên đùi phải và bàn chân trái móc sau bắp chân phải là lực ép (không tính ma sát); tay quấn tay chỉ đặt sát, không truyền lực. Xương bả vai đưa ra trước 15° (cơ trám dài thêm ~23 %); mô hình chưa có động tác xoay lên / xoay xuống của xương bả vai.',
     ],
   },
   {
@@ -2716,6 +2749,39 @@ export const ASANAS = [
     cautions: ['Đau gối, chấn thương sụn chêm: ngồi cao hơn, dừng nếu đau trong khớp gối.', 'Không ngồi bệt giữa hai gót nếu gối chưa thoải mái.'],
   },
   {
+    id: 'supta_virasana',
+    sanskrit: 'Supta Virasana',
+    vi: 'Tư thế Anh hùng nằm (kê gối ôm)',
+    en: 'Supported Reclining Hero',
+    category: 'Ngồi & nằm',
+    level: 'Nâng cao',
+    steps: [{ pose: 'supta_virasana_bolster', hold: 4 }],
+    loop: 'static',
+    roles: {
+      contract: [],
+      stretch: ['rectus_femoris', 'vastus_lateralis', 'vastus_medialis', 'tibialis_anterior'],
+      stabilize: ['rectus_abdominis'],
+    },
+    joints: [
+      ['knee', 'Gập gối sâu, ống chân hai bên đùi'],
+      ['hip', 'Háng duỗi nhẹ (~10° trên mô hình) – cùng với gối gập sâu là kéo giãn cơ thẳng đùi'],
+      ['lumbar_spine_joint', 'Thắt lưng giữ trung tính, không ưỡn'],
+      ['thoracic_spine_joint', 'Ngực ngửa nhẹ trên gối ôm'],
+      ['ankle', 'Duỗi cổ chân – mu bàn chân áp sàn'],
+    ],
+    cues: [
+      'Ngồi Anh hùng trên gạch; đặt gối ôm dọc thảm sau lưng, đầu xa kê lên một viên gạch.',
+      'Chống tay ra sau, hạ từng nấc: khuỷu tay, rồi lưng xuống gối ôm.',
+      'Xương cụt hướng về gối, bụng dưới nhẹ, thắt lưng không ưỡn; hai gối giữ trên sàn, gần nhau.',
+      'Gối nhấc lên hoặc thắt lưng ưỡn: kê gối ôm cao hơn. Ra khỏi tư thế: chống khuỷu, nâng ngực lên trước, rồi mới duỗi chân.',
+    ],
+    benefits: ['Kéo giãn đùi trước và mu bàn chân', 'Tư thế phục hồi, mở ngực nhẹ'],
+    cautions: [
+      'Đau gối, chấn thương sụn chêm, đau thắt lưng: tránh hoặc kê cao hơn; dừng nếu đau trong khớp gối.',
+      'Mô hình: dạng tĩnh, kê gối ôm dốc 21° (đầu xa trên gạch dựng đứng) – gối mô hình gập tối đa ~157°, nên không ngả được xuống sàn mà gối vẫn chạm sàn. Góc háng dựng lại từ hướng đùi / ống chân của tư thế Anh hùng ngồi gạch để đùi giữ nguyên trên sàn khi chậu ngả ra sau.',
+    ],
+  },
+  {
     id: 'supta_matsyendrasana',
     sanskrit: 'Supta Matsyendrasana',
     vi: 'Tư thế Vặn mình nằm ngửa',
@@ -2914,7 +2980,7 @@ export const ASANAS = [
     benefits: ['Kéo giãn cơ mông, cơ hình lê mà lưng được đỡ – thay cho Bồ câu khi gối nhạy cảm', 'Thả lỏng hông và lưng dưới'],
     cautions: [
       'Đau gối trái: gập mu bàn chân, giữ chân phải trên sàn; dừng nếu đau ở gối thay vì căng ở mông.',
-      'Mô hình: cổ chân trên đùi và tay sau đùi chưa truyền lực (chưa có tiếp xúc thân – thân), nên chân phải được giữ bởi cơ gập háng.',
+      'Mô hình: hai tay nắm sau đùi phải giữ một phần sức nặng của chân (lực tay – đùi ~10–20 N), nên cơ gập háng phải đỡ ít hơn; cổ chân trái gác trên đùi phải không cần lực trong lời giải này.',
     ],
   },
   {
@@ -3089,7 +3155,7 @@ export const ASANAS = [
     benefits: ['Tư thế ngồi dễ cho thở và thiền', 'Mở háng nhẹ nhàng'],
     cautions: [
       'Đau gối: ngồi cao hơn, cẳng chân bắt chéo xa hơn (bàn chân dưới gối).',
-      'Mô hình: bàn chân nằm sát cẳng chân bên kia nhưng không truyền lực (chưa có tiếp xúc chân – chân); tay đặt trên gối không truyền lực.',
+      'Mô hình: mỗi cẳng chân tì lên bàn chân bên kia và tay đặt trên gối là lực ép (không tính ma sát), chọn cùng lực sàn sao cho các khớp tốn ít sức nhất.',
     ],
   },
   {
@@ -3122,7 +3188,7 @@ export const ASANAS = [
     cautions: [
       'Đau gối: duỗi chân dưới thẳng ra trước hoặc ngồi xếp bằng.',
       'Chấn thương vai, đau khớp cùng vai – đòn: dùng dây, không cố cho hai tay chạm nhau.',
-      'Mô hình chưa có tiếp xúc giữa các phần cơ thể: gối chồng gối, hai bàn tay chỉ đặt gần nhau, không truyền lực. Đai vai mô hình cứng nên tầm vai lấy từ khớp vai – cánh tay.',
+      'Mô hình: đùi phải tì lên đùi trái là lực ép (~100 N, gần bằng sức nặng chân phải); hai bàn tay chỉ đặt gần nhau, không truyền lực. Đai vai mô hình cứng nên tầm vai lấy từ khớp vai – cánh tay.',
     ],
   },
   {
@@ -3154,7 +3220,7 @@ export const ASANAS = [
     cautions: [
       'Đau gối, đặc biệt mặt trong gối: dừng ngay – háng chưa đủ xoay ngoài nên gối bị xoắn. Ngồi xếp bằng thay thế.',
       'Không dùng tay ép gối xuống sàn.',
-      'Mô hình chưa có tiếp xúc giữa các phần cơ thể: bàn chân trái chỉ đặt sát trên đùi phải, không truyền lực; gối trái cách sàn ~12 cm (thường gặp – kê chăn).',
+      'Mô hình: bàn chân trái tì trên đùi phải, cẳng chân trái tì trên bàn chân phải và tay đặt trên gối là lực ép (không tính ma sát); gối trái cách sàn ~12 cm (thường gặp – kê chăn).',
     ],
   },
   {
@@ -3186,7 +3252,7 @@ export const ASANAS = [
     cautions: [
       'Đau gối (nhất là mặt trong gối): dừng ngay – háng không đủ xoay ngoài nên gối bị xoắn. Ngồi Bán kiết già hoặc xếp bằng.',
       'Không dùng tay ép gối xuống sàn, không cố giữ lâu khi chân tê.',
-      'Mô hình: dạng tĩnh; bàn chân chỉ đặt sát trên đùi, không truyền lực; hai cẳng chân bắt chéo có thể chạm vào nhau trên hình.',
+      'Mô hình: dạng tĩnh; bàn chân tì trên đùi và tay đặt trên gối là lực ép (không tính ma sát); hai cẳng chân bắt chéo có thể chạm vào nhau trên hình.',
     ],
   },
   {
@@ -3259,6 +3325,37 @@ export const ASANAS = [
     ],
   },
   {
+    id: 'akarna_dhanurasana',
+    sanskrit: 'Akarna Dhanurasana',
+    vi: 'Tư thế Cánh cung kéo tai (tay giữ gối)',
+    en: 'Archer Pose (hand on the knee)',
+    category: 'Ngồi & nằm',
+    level: 'Nâng cao',
+    steps: [{ pose: 'akarna_dhanurasana', hold: 3 }],
+    loop: 'static',
+    roles: {
+      contract: ['iliopsoas', 'biceps_brachii', 'deltoid', 'rhomboids', 'erector_spinae'],
+      stretch: ['hamstrings', 'gluteus_maximus', 'adductors'],
+      stabilize: ['rectus_abdominis', 'external_oblique'],
+    },
+    joints: [
+      ['hip', 'Háng phải gập + dạng + xoay ngoài lớn; háng trái gập, chân duỗi'],
+      ['knee', 'Gối phải gập, hướng ra ngoài'],
+      ['glenohumeral', 'Vai phải kéo cùi chỏ lên cao ra sau như kéo dây cung'],
+    ],
+    cues: [
+      'Ngồi Dandasana, lưng dài; tay trái đặt lên gối trái (bản đầy đủ: nắm ngón chân cái trái).',
+      'Giữ chân trái duỗi trên sàn; gập gối phải, tay phải nắm bàn chân phải kéo lên về phía tai phải, cùi chỏ phải mở ra ngoài, lên cao như kéo dây cung.',
+      'Ngồi đều trên hai ụ ngồi, lưng dài, ngực mở; không gù lưng để đưa chân tới tai.',
+      'Chưa tới tai: kéo bàn chân về ngực, hoặc dùng dây tập ở chân duỗi.',
+    ],
+    benefits: ['Mở háng và gân kheo', 'Tăng sức mạnh vai và cánh tay kéo'],
+    cautions: [
+      'Đau gối, chấn thương háng / thắt lưng: tránh hoặc chỉ kéo bàn chân tới ngực.',
+      'Mô hình: dạng tĩnh, bản tay trái giữ gối – để nắm ngón chân, thân mô hình phải cúi ~40° và trọng tâm rơi ra ngoài ụ ngồi. Ngực nghiêng trái ~6° để giữ trọng tâm trên hai ụ ngồi (chân phải nâng kéo trọng tâm sang phải). Tay nắm bàn chân chỉ đặt sát, không truyền lực. Góc háng phải dựng từ hướng đùi / ống chân: số đo dạng / xoay của háng ở đây là góc Euler, đọc không trực quan.',
+    ],
+  },
+  {
     id: 'agnistambhasana',
     sanskrit: 'Agnistambhasana',
     vi: 'Tư thế Khúc củi',
@@ -3287,7 +3384,7 @@ export const ASANAS = [
     cautions: [
       'Đau gối hoặc gối trên cao hơn cổ chân nhiều: kê chăn gấp / gạch dưới gối trên, hoặc ngồi xếp bằng.',
       'Đau ở gối (không phải ở mông) là dấu hiệu dừng: háng chưa đủ xoay ngoài, lực dồn lên gối.',
-      'Mô hình chưa có tiếp xúc giữa các phần cơ thể: cẳng chân trên chỉ đặt sát cẳng chân dưới, không truyền lực; tay đặt trên gối và bàn chân không truyền lực.',
+      'Mô hình: cổ chân trái tì trên gối phải, cẳng chân trái tì trên cổ chân phải và tay trái đặt trên gối trái là lực ép (không tính ma sát); tay phải đặt trên bàn chân chưa truyền lực.',
     ],
   },
   {
@@ -3381,7 +3478,7 @@ export const ASANAS = [
     benefits: ['Kéo giãn cơ khép (đùi trong), mở háng', 'Tư thế ngồi thoải mái cho thở'],
     cautions: [
       'Đau gối, háng: đặt bàn chân xa chậu hơn, kê đỡ dưới đùi.',
-      'Mô hình: cổ chân không có chuyển động lật trong nên hai lòng bàn chân chỉ áp một phần; tay nắm bàn chân và chân áp chân không truyền lực (chưa có tiếp xúc thân – thân).',
+      'Mô hình: cổ chân không có chuyển động lật trong nên hai lòng bàn chân chỉ áp một phần; tay nắm bàn chân truyền lực (tay kéo bàn chân ~35 N mỗi bên, lưng dưới nhẹ hơn); hai lòng bàn chân áp nhau chưa truyền lực.',
     ],
   },
   {
@@ -3412,7 +3509,7 @@ export const ASANAS = [
     benefits: ['Tư thế ngồi vững cho thở và thiền', 'Mở háng, kéo giãn cơ khép'],
     cautions: [
       'Đau gối, mắt cá: ngồi trên chăn cao hơn, kê đỡ dưới gối; đổi sang ngồi xếp bằng đơn giản.',
-      'Mô hình: hai bàn chân chưa tì lên nhau (chưa có tiếp xúc chân – chân), tay đặt trên gối không truyền lực; gối cách sàn ~5 cm như ở người hông chưa mở.',
+      'Mô hình: hai bàn chân chưa tì lên nhau (chưa có tiếp xúc chân – chân), tay đặt trên gối là lực ép (không tính ma sát); gối cách sàn ~5 cm như ở người hông chưa mở.',
     ],
   },
   {
