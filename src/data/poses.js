@@ -102,7 +102,8 @@ export const POSES = {
     wrist_R: { pron: 0 },
   },
   // On the way into Thread the needle: tabletop with the right hand lifted off the mat, the elbow
-  // bent and the hand drawn in under the chest (so it does not sweep through the mat).
+  // bent and the hand drawn back under the chest (so it does not sweep through the mat, and threads
+  // behind the left forearm instead of through it).
   parsva_balasana_lift: {
     root: { pitch: 78 },
     hip: { flex: 83 },
@@ -110,8 +111,8 @@ export const POSES = {
     ankle: { dorsi: -70 },
     shoulder: { flex: 75 },
     wrist: { ext: 101, pron: 180 },
-    shoulder_R: { flex: 60, abd: -15 },
-    elbow_R: { flex: 70 },
+    shoulder_R: { flex: 30, abd: -15 },
+    elbow_R: { flex: 95 },
     wrist_R: { ext: 0, pron: 90 },
     neck: { rot: 30, side: -15 },
     head: { flex: -10 },

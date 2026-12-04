@@ -2507,7 +2507,7 @@ export const ASANAS = [
     steps: [
       { pose: 'tabletop' },
       { pose: 'parsva_balasana_lift', anchor: [...KNEES, 'wrist_L'], move: 1.2, via: true },
-      { pose: 'parsva_balasana_thread', anchor: [...KNEES, 'wrist_L'], move: 1.2, via: true },
+      { pose: 'parsva_balasana_thread', anchor: [...KNEES, 'wrist_L'], move: 1.4, via: true },
       { pose: 'parsva_balasana', anchor: [...KNEES, 'wrist_L'], move: 1.8, hold: 2.5 },
     ],
     loop: 'pingpong',
