@@ -1522,14 +1522,15 @@ export const POSES = {
   },
   // supine_knees with the hands lifted off the mat, elbows bent, arms half turned: passed through
   // between supine_knees (palms down) and supine_feet_together (arms turned in). Turning the arms
-  // on the mat drove the hands into it and propped the body up on them.
+  // on the mat drove the hands into it and propped the body up on them. The arms stay a little out
+  // from the body: with the hands over the belly they crossed each other as the arms turned in.
   supine_knees_hands_up: {
     root: { pitch: -90 },
     hip: { flex: 49 },
     knee: { flex: 110 },
     ankle: { dorsi: -9 },
-    shoulder: { flex: 10, abd: 10, rot: -40 },
-    elbow: { flex: 50 },
+    shoulder: { flex: 10, abd: 25, rot: -40 },
+    elbow: { flex: 30 },
     wrist: { pron: 45 },
   },
   // Supine twist (Supta Matsyendrasana), knees to the right: lying on the back, hips and knees bent
