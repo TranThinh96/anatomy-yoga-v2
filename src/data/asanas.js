@@ -2993,7 +2993,8 @@ export const ASANAS = [
       { pose: 'supta_kapotasana_knee_up', anchor: SCAPULAE, move: 1.4, via: true },
       { pose: 'supta_kapotasana_lift', anchor: SCAPULAE, move: 1, via: true },
       { pose: 'supta_kapotasana_cross', anchor: SCAPULAE, move: 1.4, hold: 0.6 },
-      { pose: 'supta_kapotasana', anchor: SCAPULAE, move: 2, hold: 3 },
+      { pose: 'supta_kapotasana_thread', anchor: SCAPULAE, move: 1.4, via: true },
+      { pose: 'supta_kapotasana', anchor: SCAPULAE, move: 1.2, hold: 3 },
     ],
     loop: 'pingpong',
     roles: {

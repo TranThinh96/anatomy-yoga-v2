@@ -1602,9 +1602,11 @@ export const POSES = {
     hip_R: { flex: 47 },
     knee_R: { flex: 103 },
     ankle_R: { dorsi: 9 },
-    shoulder: { flex: -8, abd: 6 },
+    shoulder: { flex: -8, abd: 25 },
     wrist: { pron: 90 },
   },
+  // ... the ankle crossed over the right knee, elbows on the mat and forearms up, so the hands start
+  // on the head side of the thighs (from the mat beside the hips they would rise through the left thigh).
   supta_kapotasana_cross: {
     root: { pitch: -90 },
     hip_L: { flex: 128, abd: -93, rot: 37 },
@@ -1613,7 +1615,23 @@ export const POSES = {
     hip_R: { flex: 47 },
     knee_R: { flex: 103 },
     ankle_R: { dorsi: 9 },
-    shoulder: { flex: -8, abd: 6 },
+    shoulder: { flex: -8, abd: 15 },
+    elbow: { flex: 90 },
+    wrist: { pron: 90 },
+  },
+  // ... both feet off the mat in the figure-4, the hands drawn in low over the belly, on the head side
+  // of the thighs: from there they slide under the crossed shin to the back of the right thigh
+  // (the left hand through the gap between the legs) instead of sweeping through the legs.
+  supta_kapotasana_thread: {
+    root: { pitch: -90 },
+    hip_L: { flex: 124, abd: -103, rot: -6 },
+    knee_L: { flex: 128 },
+    ankle_L: { dorsi: 10 },
+    hip_R: { flex: 92 },
+    knee_R: { flex: 90 },
+    ankle_R: { dorsi: 5 },
+    shoulder: { flex: -17, abd: -10, rot: -13 },
+    elbow: { flex: 75 },
     wrist: { pron: 90 },
   },
   supta_kapotasana: {
@@ -3938,7 +3956,12 @@ export const POSE_FIT = {
   },
   supta_kapotasana_knee_up: { support: ['pelvis', 'scapula_L', 'scapula_R', 'ankle_R', 'wrist_L', 'wrist_R'], params: ['ankle_R.dorsi'] },
   supta_kapotasana_lift: { support: ['pelvis', 'scapula_L', 'scapula_R', 'ankle_R', 'wrist_L', 'wrist_R'], params: ['ankle_R.dorsi'] },
-  supta_kapotasana_cross: { support: ['pelvis', 'scapula_L', 'scapula_R', 'ankle_R', 'wrist_L', 'wrist_R'], params: ['ankle_R.dorsi'] },
+  supta_kapotasana_cross: { support: ['pelvis', 'scapula_L', 'scapula_R', 'ankle_R'], params: ['ankle_R.dorsi'] },
+  supta_kapotasana_thread: {
+    support: ['pelvis', 'scapula_L', 'scapula_R'],
+    at: [['wrist_L', 'hip_R', [0.15, -0.13, 0.17]], ['wrist_R', 'hip_R', [0.01, -0.13, 0.17]]], // hands low, on the head side of the thighs
+    params: ['shoulder.flex', 'shoulder.abd', 'shoulder.rot', 'elbow.flex'],
+  },
   supta_kapotasana: {
     support: ['pelvis', 'scapula_L', 'scapula_R'],
     at: [['wrist_L', 'hip_R', [0.03, -0.3, -0.07]], ['wrist_R', 'hip_R', [-0.05, -0.3, -0.07]]], // hands clasped behind the right thigh
