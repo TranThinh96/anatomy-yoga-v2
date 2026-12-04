@@ -343,15 +343,19 @@ export const POSES = {
   // into Vrksasana. Going there directly, the slerped hip rotation and knee bend drive the left
   // toes into the floor before the foot leaves it, and the body rocks onto the standing foot late.
   vrksasana_knee_up: {
-    ...ARMS_DOWN,
+    shoulder: { flex: 60, abd: 4 }, // arms starting to rise, clear of the lifting thigh
     hip_L: { flex: 75, rot: 20 },
     knee_L: { flex: 100 },
     ankle_L: { dorsi: 0 },
   },
   // On the way into Tree: the knee opened out and the foot drawn up above the standing knee, so it
-  // reaches the inner thigh from above instead of sweeping through the standing knee.
+  // reaches the inner thigh from above instead of sweeping through the standing knee; the arms rise
+  // first so the opening thigh does not sweep through the hanging hand.
   vrksasana_open: {
-    ...ARMS_DOWN,
+    // arms already rising overhead, out of the way of the opening thigh
+    shoulder: { flex: 120, abd: -4 },
+    elbow: { flex: 6 },
+    scapula: { elev: 8 },
     hip_L: { flex: 85, abd: -12, rot: 60 },
     knee_L: { flex: 150 },
     ankle_L: { dorsi: -10 },
@@ -2381,6 +2385,23 @@ export const POSES = {
     elbow: { flex: 5 },
     wrist: { pron: 90 },
   },
+  // On the way into the seated side bend: the left hand lifted off the knee and out to the side, so it
+  // comes down beside the hip outside the thigh instead of through it.
+  parsva_sukhasana_lift: {
+    hip_L: { flex: 117, abd: -95, rot: -1 },
+    knee_L: { flex: 130 },
+    ankle_L: { dorsi: -20 },
+    hip_R: { flex: 117, abd: -99, rot: -3 },
+    knee_R: { flex: 120 },
+    ankle_R: { dorsi: -20 },
+    root: { pitch: 5 },
+    lumbar: { flex: -5 },
+    shoulder: { flex: 38, abd: 8 },
+    elbow: { flex: 5 },
+    wrist: { pron: 90 },
+    shoulder_L: { flex: 20, abd: 45 },
+    elbow_L: { flex: 30 },
+  },
   // On the way into the seated side bend: still upright, the left hand down on the mat beside the hip,
   // the right arm swung out to the side (so it rises sideways, not across the face).
   parsva_sukhasana_reach: {
@@ -2392,9 +2413,9 @@ export const POSES = {
     ankle_R: { dorsi: -20 },
     root: { pitch: 5 },
     lumbar: { flex: -5 },
-    shoulder_L: { flex: -7, abd: 2 },
-    elbow_L: { flex: 2 },
-    wrist_L: { ext: 85 },
+    shoulder_L: { flex: -4, abd: 10 },
+    elbow_L: { flex: -2 },
+    wrist_L: { ext: 83 },
     shoulder_R: { flex: 0, abd: 100, rot: -45 },
     wrist_R: { pron: 90 },
   },
@@ -3988,9 +4009,11 @@ export const POSE_FIT = {
     params: ['shoulder.flex', 'shoulder.abd', 'shoulder.rot', 'elbow.flex', 'ankle_R.dorsi'],
   },
   sukhasana: { support: ['pelvis', 'hip_L', 'hip_R'], params: ['ankle.dorsi'] },
+  parsva_sukhasana_lift: { support: ['pelvis', 'hip_L', 'hip_R'], lift: ['wrist_L'], params: ['ankle.dorsi'] },
   parsva_sukhasana_reach: {
     support: ['pelvis', 'hip_L', 'hip_R', 'wrist_L'],
     flat: ['wrist_L'],
+    rel: [['pelvis', 'wrist_L', [0.26, -0.02]]], // the hand out beside the hip, clear of the thigh
     params: ['shoulder_L.flex', 'shoulder_L.abd', 'elbow_L.flex', 'wrist_L.ext', 'ankle.dorsi'],
   },
   parsva_sukhasana: {

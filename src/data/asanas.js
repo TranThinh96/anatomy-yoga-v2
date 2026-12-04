@@ -504,7 +504,7 @@ export const ASANAS = [
     steps: [
       { pose: 'tadasana' },
       { pose: 'vrksasana_knee_up', anchor: ['ankle_R'], move: 1.2, via: true },
-      { pose: 'vrksasana_open', anchor: ['ankle_R'], move: 0.9, via: true },
+      { pose: 'vrksasana_open', anchor: ['ankle_R'], move: 1.6, via: true },
       { pose: 'vrksasana', anchor: ['ankle_R'], move: 1 },
     ],
     loop: 'pingpong',
@@ -3396,6 +3396,7 @@ export const ASANAS = [
     level: 'Cơ bản',
     steps: [
       { pose: 'sukhasana' },
+      { pose: 'parsva_sukhasana_lift', anchor: ['pelvis'], move: 0.8, via: true },
       { pose: 'parsva_sukhasana_reach', anchor: ['pelvis'], move: 1.6, via: true },
       { pose: 'parsva_sukhasana', anchor: ['pelvis', 'wrist_L'], move: 1.8, hold: 2.5 },
     ],
