@@ -2632,6 +2632,22 @@ export const POSES = {
     elbow: { flex: 30 },
     wrist: { pron: 90 },
   },
+  // ... on the way down: the knees half open, the arms reaching just in front of the knees (from
+  // there the hands come in over the shins to the feet; without this pose the thighs opened
+  // through the forearms).
+  baddha_konasana_open: {
+    hip_L: { flex: 150, abd: -45, rot: -2 },
+    knee_L: { flex: 135 },
+    ankle_L: { dorsi: -15 },
+    hip_R: { flex: 150, abd: -45, rot: -2 },
+    knee_R: { flex: 135 },
+    ankle_R: { dorsi: -15 },
+    root: { pitch: -2 },
+    lumbar: { flex: -5 },
+    shoulder: { flex: 37, abd: 14, rot: 12 },
+    elbow: { flex: 20 },
+    wrist: { pron: 90 },
+  },
   // Bound angle (Baddha Konasana): sitting upright, soles together close to the pelvis, knees falling
   // out to the sides, hands holding the feet (no hand–foot force in the physics). Hip angles built from
   // where the feet rest; the model's ankle has no inversion, so the soles meet only partly.
@@ -4142,6 +4158,11 @@ export const POSE_FIT = {
     flat: ['ankle_L', 'ankle_R'],
     rel: [['pelvis', 'ankle_L', [0.08, 0.38]]], // heels a little in front of the sit bones
     params: ['hip.flex', 'knee.flex', 'ankle.dorsi', 'shoulder.flex'],
+  },
+  baddha_konasana_open: {
+    support: ['pelvis', 'ankle_L', 'ankle_R'],
+    at: [['wrist_L', 'hip_L', [0, -0.48, -0.13]], ['wrist_R', 'hip_R', [0, -0.48, -0.13]]], // hands just in front of the knees
+    params: ['ankle.dorsi', 'shoulder.flex', 'shoulder.abd', 'shoulder.rot'],
   },
   baddha_konasana: {
     support: ['pelvis', 'ankle_L', 'ankle_R'],

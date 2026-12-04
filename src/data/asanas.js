@@ -3493,7 +3493,8 @@ export const ASANAS = [
     level: 'Cơ bản',
     steps: [
       { pose: 'baddha_konasana_up' },
-      { pose: 'baddha_konasana', anchor: ['pelvis'], move: 2.2, hold: 3 },
+      { pose: 'baddha_konasana_open', anchor: ['pelvis'], move: 1.4, via: true },
+      { pose: 'baddha_konasana', anchor: ['pelvis'], move: 1.4, hold: 3 },
     ],
     loop: 'pingpong',
     roles: {
