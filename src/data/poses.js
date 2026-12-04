@@ -981,6 +981,23 @@ export const POSES = {
     shoulder: { flex: 170, abd: 4 },
     scapula: { elev: 8 },
   },  // Low lunge with the palms together in front of the chest: the step before the revolved lunge.
+  // via: the trunk rises with the arms held out to the sides – lifted straight from the mat to the
+  // chest, the elbow sweeps through the front thigh
+  anjaneyasana_rise: {
+    root: { pitch: 14 },
+    lumbar: { flex: 5 },
+    thorax: { flex: 0 },
+    neck: { flex: -8 },
+    hip_L: { flex: 123 },
+    knee_L: { flex: 111 },
+    ankle_L: { dorsi: 3 },
+    hip_R: { flex: -22 },
+    knee_R: { flex: 76 },
+    ankle_R: { dorsi: 25 },
+    shoulder: { flex: 30, abd: 30 },
+    elbow: { flex: 20 },
+    wrist: { ext: 30, pron: 90 },
+  },
   anjaneyasana_prayer: {
     root: { pitch: 14 },
     lumbar: { flex: -10 },
