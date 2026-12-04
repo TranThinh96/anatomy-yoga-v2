@@ -1003,7 +1003,8 @@ export const ASANAS = [
     steps: [
       ...LUNGE_IN,
       { pose: 'anjaneyasana_hands', anchor: [...HANDS, 'ankle_L'], move: 1.4, hold: 0.4 },
-      { pose: 'anjaneyasana_prayer', anchor: ['ankle_L', 'knee_R'], move: 2.2, hold: 0.6 },
+      { pose: 'anjaneyasana_rise', anchor: ['ankle_L', 'knee_R'], move: 1.2, via: true },
+      { pose: 'anjaneyasana_prayer', anchor: ['ankle_L', 'knee_R'], move: 1.2, hold: 0.6 },
       { pose: 'parivrtta_parsvakonasana', anchor: ['ankle_L', 'knee_R'], move: 2.2, hold: 2.5 },
     ],
     loop: 'pingpong',
@@ -1019,7 +1020,7 @@ export const ASANAS = [
       ['thoracic_spine_joint', 'Xoay sang trái – phần lớn chuyển động xoay'],
     ],
     cues: [
-      'Từ Lunge thấp (gối phải trên thảm), chắp tay trước ngực.',
+      'Từ Lunge thấp (gối phải trên thảm), hít vào nâng thân, tay nhấc khỏi thảm mở ra hai bên rồi chắp trước ngực.',
       'Thở ra, nghiêng thân ra trước trên đùi trái và xoay ngực sang trái; khuỷu phải đặt cạnh mặt ngoài gối trái (móc nếu thoải mái).',
       'Gối trước giữ trên cổ chân; kéo dài cột sống khi hít vào, xoay thêm khi thở ra.',
       'Nâng cao dần: nhấc gối sau (thế lunge cao), rồi đặt tay phải xuống gạch, tay trái vươn lên.',
