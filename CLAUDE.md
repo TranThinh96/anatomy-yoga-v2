@@ -68,6 +68,11 @@ Data files:
   spine `flex/side/rot`, scapula `elev/protract`, shoulder & hip `flex/abd/rot` (rot + = external),
   elbow & knee `flex`, wrist `ext/pron`, ankle `dorsi` (+ = toes up), root `pitch/yaw/roll`.
   Keys without `_L/_R` apply to both sides; `_L/_R` refine one side. Left/right always mean the model's own.
+- Rest frames are the anatomical position (palms forward). Turn straight-arm palms down or up with forearm
+  pronation (`wrist: { pron }`), not shoulder `rot`: T-arms palms down are `shoulder: { abd: 90 }, wrist: { pron: 90 }`.
+  A humerus rotated −90° at 90° abduction stretches the posterior deltoid / infraspinatus instead of shortening the
+  middle deltoid, and slerping into it swings the arms behind the body. Because of the carrying angle, a straight
+  arm's hand moves when the humerus rolls, so re-check hand contacts after changing `rot`.
 - Muscle ids (33) are the keys of `MUSCLES`; in asana roles a `_L/_R` suffix limits a role to one side.
 - UI text and data content are Vietnamese; code, comments and commit messages are English.
 - Scientific numbers (EMG %MVIC, forces, moment arms from papers) must cite their source in the code.
