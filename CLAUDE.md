@@ -18,6 +18,8 @@ node tools/review-poses.mjs <dir> [asana…] [--views front,left,top]        # e
 node tools/review-poses.mjs <dir> <asana> --views left --at 2.0,2.4        # frames in the middle of a move (s)
 node tools/check-transitions.mjs [asana…] [--verbose] [--steps]            # animated moves: wobble, anchors, joint speed, steps
 node tools/check-emg.mjs [--verbose]                                     # model activation vs measured EMG (reported, not enforced)
+node tools/import-bvh.mjs <file.bvh> [--every 0.5] [--prefix name] [--json out.json]  # mocap → POSES entries + fit report
+node tools/review-poses.mjs <dir> --json out.json [id…]                  # render imported poses as they are (no balancing)
 npm run build-model -- <BodyParts3D_data>   # regenerate the body model (rarely; needs the BodyParts3D download)
 ```
 
@@ -124,6 +126,12 @@ Data files:
   floor forces like a touch. Nothing limits its size (no grip-strength source) – check the card's numbers.
   A wall is frictionless (no source for skin / clothing on a wall – do not add a coefficient without one),
   and a body leaning on it may have its centre of mass outside the feet (`r.leaning`, wall chair).
+- Motion capture (`src/anatomy/bvh.js`): retargets by world rotations relative to each bone's rest, with a
+  rest correction for T-pose arms (palms assumed down: `palms` option); the humerus / femur twist comes from
+  the plane the elbow / knee bends in (and, with a straight leg, from where the foot points), hinge flexion
+  from segment directions, and rotation a joint cannot show is passed on to its child. The output is a
+  starting point for a pose (run fit-poses on it), not a fitted pose. Mocap data has its own licence
+  (Cologne Motion Capture Database: CC BY 4.0, TH Köln) – credit it if a pose is derived from it.
 - The model is one 1.64 m male scan with the right side mirrored; the muscle model has no passive
   tension. Keep these limitations visible in UI notes when a feature depends on them.
 

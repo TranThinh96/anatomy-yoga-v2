@@ -591,7 +591,27 @@ export const POSES = {
     elbow: { flex: 103 },
     wrist: { ext: 70 },
     ankle: { dorsi: -6 },
+  },  // Halfway down into Garland (a `via` pose): the trunk tips forward ahead of the legs, as in motion
+  // capture of a squat (Cologne Motion Capture Database, TH Köln, CC BY 4.0: actor "Rocky", "crouch down,
+  // crouch up", Take_2014-12-16_11.16.46_AM.bvh, 1.0–2.2 s). Halfway through that descent the trunk had
+  // made 70 % of its forward tilt, the thigh 57 %, the shin 46 %. Halfway through the animated move
+  // this gives 73 / 39 / 46 % (one move straight from malasana_stand: 50 / 35 / 37 %). Spine, hip,
+  // knee and ankle start at 70 / 60 / 50 / 60 % of the way, then feet and hands are fitted.
+  // Putting the thigh ahead of the shin as well (less knee bend) tipped the trunk 20–80 % past its
+  // final lean to keep the balance over flat feet: the mocap squatter's shins tip much further
+  // (52° vs 32°). Measured from another body: the order of the segments, not their angles.
+  malasana_descend: {
+    root: { pitch: 20 },
+    lumbar: { flex: -19 },
+    thorax: { flex: -3 },
+    hip: { flex: 87, abd: -30, rot: 41 },
+    knee: { flex: 67 },
+    ankle: { dorsi: 19 },
+    shoulder: { flex: 25, abd: 25, rot: -40 },
+    elbow: { flex: 103 },
+    wrist: { ext: 70 },
   },
+
   utkata_konasana_stance: {
     ...ARMS_DOWN,
     hip: { abd: 33, rot: 40 },
@@ -3714,6 +3734,15 @@ export const POSE_FIT = {
     rel: [['ankle_R', 'ankle_L', [0.322, 0]]], // the squat's stance (ankles 32 cm apart)
     dir: [['ankle_L', [0, 0, 1], [0.76, 0, 0.65]], ['ankle_R', [0, 0, 1], [-0.76, 0, 0.65]]],
     at: [['wrist_L', 'thorax', [0.03, 0.12, 0.2]], ['wrist_R', 'thorax', [-0.03, 0.12, 0.2]]], // palms together at the chest
+    params: ['hip.abd', 'hip.rot', 'ankle.dorsi', 'shoulder.flex', 'shoulder.abd', 'shoulder.rot', 'elbow.flex'],
+  },
+  malasana_descend: {
+    support: ['ankle_L', 'ankle_R'],
+    flat: ['ankle_L', 'ankle_R'],
+    rel: [['ankle_R', 'ankle_L', [0.322, 0]]], // the squat's stance
+    dir: [['ankle_L', [0, 0, 1], [0.76, 0, 0.65]], ['ankle_R', [0, 0, 1], [-0.76, 0, 0.65]]],
+    at: [['wrist_L', 'thorax', [0.03, 0.12, 0.2]], ['wrist_R', 'thorax', [-0.03, 0.12, 0.2]]], // palms together at the chest
+    // only the feet and hands are fitted: the trunk / thigh / shin timing comes from the mocap
     params: ['hip.abd', 'hip.rot', 'ankle.dorsi', 'shoulder.flex', 'shoulder.abd', 'shoulder.rot', 'elbow.flex'],
   },
   utkata_konasana_stance: {

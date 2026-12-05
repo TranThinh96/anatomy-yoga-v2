@@ -767,7 +767,9 @@ export const ASANAS = [
       { pose: 'tadasana' },
       { pose: 'malasana_step_L', anchor: ['ankle_R'], move: 1.2 },
       { pose: 'malasana_stand', anchor: ['ankle_L'], move: 1.4, hold: 0.5 },
-      { pose: 'malasana', anchor: FEET, move: 2.6, hold: 3 },
+      // trunk first, shins last on the way down (timing from motion capture: see malasana_descend)
+      { pose: 'malasana_descend', anchor: FEET, move: 1.3, via: true },
+      { pose: 'malasana', anchor: FEET, move: 1.3, hold: 3 },
     ],
     loop: 'pingpong',
     roles: {

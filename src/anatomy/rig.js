@@ -96,6 +96,61 @@ export function semanticToQuat(name, a = {}, out = new THREE.Quaternion()) {
   return out.setFromEuler(e);
 }
 
+const R = THREE.MathUtils.RAD2DEG;
+const _e = new THREE.Euler();
+/** Rotation angle (rad, −π..π) of the twist of q about the local X axis (swing–twist split). */
+const twistX = (q) => {
+  const a = 2 * Math.atan2(q.x, q.w);
+  return a > Math.PI ? a - 2 * Math.PI : a < -Math.PI ? a + 2 * Math.PI : a;
+};
+
+/**
+ * Inverse of semanticToQuat: the semantic angles (degrees) of a joint's local rotation.
+ * Joints with fewer degrees of freedom than a quaternion (elbow, knee, ankle: flexion only;
+ * scapula: no axial turn; wrist: no deviation) keep only their own axes: the rest is dropped, so
+ * semanticToQuat(name, quatToSemantic(name, q)) is the nearest rotation the rig can show.
+ */
+export function quatToSemantic(name, q) {
+  const s = sideOf(name) || 1;
+  // a rotation has two Euler decompositions: take the one with the smaller angles (no ±180° flips),
+  // or, where one axis is dropped (`drop`), the one that drops less
+  const euler = (order, drop = null) => {
+    _e.setFromQuaternion(q, order);
+    const mid = order === 'YXZ' ? 'x' : 'y';
+    const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+    const alt = { x: wrap(_e.x + Math.PI), y: wrap(_e.y + Math.PI), z: wrap(_e.z + Math.PI) };
+    alt[mid] = wrap(Math.PI - _e[mid]);
+    const cost = (e) => (drop ? Math.abs(e[drop]) : Math.abs(e.x) + Math.abs(e.y) + Math.abs(e.z));
+    if (cost(alt) < cost(_e)) _e.set(alt.x, alt.y, alt.z, order);
+  };
+  switch (JOINT_TYPE[baseOf(name)]) {
+    case 'root':
+      euler('YXZ');
+      return { pitch: _e.x * R, yaw: _e.y * R, roll: -_e.z * R };
+    case 'spine':
+      euler('YXZ');
+      return { flex: _e.x * R, rot: _e.y * R, side: -_e.z * R };
+    case 'scapula':
+      euler('ZYX', 'x');
+      return { elev: s * _e.z * R, protract: -s * _e.y * R };
+    case 'shoulder':
+    case 'hip':
+      euler('ZYX');
+      return { flex: -_e.x * R, abd: s * _e.z * R, rot: s * _e.y * R };
+    case 'elbow':
+      return { flex: -twistX(q) * R };
+    case 'knee':
+      return { flex: twistX(q) * R };
+    case 'ankle':
+      return { dorsi: -twistX(q) * R };
+    case 'wrist':
+      euler('YXZ', 'z');
+      return { ext: _e.x * R, pron: -s * _e.y * R };
+    default:
+      return {};
+  }
+}
+
 const SIDED_SEGS = new Set(['scapula', 'shoulder', 'elbow', 'wrist', 'hip', 'knee', 'ankle']);
 // Points used to keep the body on the floor: [segment, rest position, soft-tissue radius].
 // Generated from bone / muscle surfaces (heel, balls of the feet, sit bones, buttocks …).

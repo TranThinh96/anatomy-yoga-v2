@@ -195,6 +195,8 @@ npm run build      # xuất bản tĩnh vào dist/ (dùng được trên GitHub 
 npm run check      # kiểm tra dữ liệu, vật lý mọi tư thế, mô hình cơ, nhấp chọn cơ trên mô hình
 npm run fit-poses -- <tư thế…>  # tự chỉnh góc khớp để đúng bộ phận chạm sàn (ghi vào src/data/poses.js)
 npm run build-model -- <thư mục BodyParts3D_data>  # dựng lại khung xương, cơ, mốc từ BodyParts3D
+node tools/import-bvh.mjs <file.bvh> --json out.json  # chuyển motion capture (BVH) thành góc khớp của mô hình
+node tools/review-poses.mjs <thư mục> --json out.json  # chụp ảnh các tư thế vừa chuyển để kiểm tra
 ```
 
 ### CI & xuất bản
@@ -243,6 +245,9 @@ với Claude Code chỉ cần gõ `/add-asana <tên tư thế>`. `CLAUDE.md` tó
   licensed under CC Attribution-Share Alike 2.1 Japan** (qua bản STL của
   [Kevin-Mattheus-Moerman/BodyParts3D](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D)).
   Các dữ liệu dẫn xuất được phân phối theo cùng giấy phép CC BY-SA 2.1 JP — xem `public/models/bp3d/LICENSE.txt`.
+- Nhịp hạ người vào Malasana (tư thế trung gian `malasana_descend`) lấy từ motion capture của
+  **Cologne Motion Capture Database, TH Köln** ([mocap.web.th-koeln.de](https://mocap.web.th-koeln.de/)),
+  giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dự án không kèm file BVH gốc.
 
 > Mô hình là mô hình giáo dục đã được đơn giản hoá (cơ biểu diễn bằng các bó sợi),
 > không thay thế tài liệu giải phẫu chuyên sâu hay tư vấn y khoa.
