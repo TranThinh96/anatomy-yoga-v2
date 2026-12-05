@@ -4,13 +4,13 @@
 //   node tools/check-data.mjs
 import { ASANAS, CATEGORIES, LEVELS } from '../src/data/asanas.js';
 import { TOPICS } from '../src/data/topics.js';
-import { POSES, POSE_FIT } from '../src/data/poses.js';
+import { POSES, POSE_FIT, expandPose } from '../src/data/poses.js';
 import { MUSCLES } from '../src/data/muscles.js';
 import { BONES } from '../src/data/bones.js';
 import { JOINTS } from '../src/data/joints.js';
 import { MUSCLE_STRENGTH } from '../src/data/muscle-strength.js';
 import { MODEL } from '../src/data/body-model.gen.js';
-import { JOINT_DEFS } from '../src/anatomy/rig.js';
+import { JOINT_DEFS, quatToSemantic, semanticToQuat } from '../src/anatomy/rig.js';
 
 let failures = 0;
 let warnings = 0;
@@ -145,6 +145,16 @@ for (const t of TOPICS) {
 }
 
 for (const id of Object.keys(POSES)) if (!usedPoses.has(id)) warn(`pose ${id} is not used by any asana`);
+
+// ---- quatToSemantic (motion-capture import, tools/import-bvh.mjs) inverts semanticToQuat on every pose
+for (const [id, pose] of Object.entries(POSES)) {
+  for (const [joint, a] of Object.entries(expandPose(pose))) {
+    const q = semanticToQuat(joint, a);
+    const back = semanticToQuat(joint, quatToSemantic(joint, q));
+    const err = (2 * Math.acos(Math.min(1, Math.abs(q.dot(back)))) * 180) / Math.PI;
+    if (err > 0.01) fail(`pose ${id}: ${joint} does not survive quatToSemantic (${err.toFixed(2)}°)`);
+  }
+}
 
 // ---- anatomy content for every modelled part
 for (const m of MODEL.muscles) {
